@@ -71,7 +71,7 @@ function canonicalize(value: unknown): string {
     const keys = Object.keys(record).sort();
     return `{${keys.map((key) => `${JSON.stringify(key)}:${canonicalize(record[key])}`).join(",")}}`;
   }
-  return JSON.stringify(value);
+  return JSON.stringify(value) ?? "null";
 }
 
 function getAccount() {
@@ -336,7 +336,7 @@ app.post("/api/shelby/upload", async (req, res) => {
       accountAddress: address,
       payloadHash,
       expirationDays: ttlDays,
-      upload: uploadResult,
+      uploadSubmitted: true,
       verified: false,
       message: "Upload submitted. Call GET /api/shelby/verify after the blob is available.",
     });
